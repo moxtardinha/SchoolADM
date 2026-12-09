@@ -20,6 +20,7 @@ export interface Professor {
         rua: string,
         bairro: string,
         cidade: string
-    }
+    },
+    turmas: number[],
     cadastradoem: Date
 }
