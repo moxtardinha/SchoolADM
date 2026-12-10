@@ -21,6 +21,8 @@ export interface Professor {
         bairro: string,
         cidade: string
     },
-    turmas: number[],
     cadastradoem: Date
+}
+export interface AtualizarProfessor {
+
 }
