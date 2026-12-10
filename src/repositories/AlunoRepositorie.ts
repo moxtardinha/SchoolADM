@@ -45,7 +45,7 @@ export async function AtualizarAlunoPeloID(aluno: Aluno) {
   );
   return query;
 }
-export default async function AtribuirTurma(id: number, id_turma: number) {
+export async function AtribuirTurma(id: number, id_turma: number) {
   if (!id || !id_turma || !Number.isInteger(id) || !Number.isInteger(id_turma) || id <= 0 || id_turma <= 0) {
     throw new Error("IDs de tipo inválido")
   }
