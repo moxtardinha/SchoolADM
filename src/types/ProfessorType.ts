@@ -23,6 +23,3 @@ export interface Professor {
     },
     cadastradoem: Date
 }
-export interface AtualizarProfessor {
-
-}

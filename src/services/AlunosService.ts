@@ -7,6 +7,7 @@ import {
   DeletarAlunoPeloID,
   MostrarAlunos,
   MostrarAlunoPeloID,
+  AtribuirTurmaPeloID,
 } from "../repositories/AlunoRepositorie.js";
 
 export async function CriarAlunoService(aluno: CriarAluno) {
@@ -69,7 +70,7 @@ export async function VerTodosAlunos() {
 }
 
 export async function VerAlunoPeloID(id: number) {
-  if (!Number.isInteger(id)) {
+  if (!Number.isInteger(id) || id <= 0) {
     throw new Error("Tipo do ID inválido!");
   }
   return await MostrarAlunoPeloID(id);
@@ -77,6 +78,7 @@ export async function VerAlunoPeloID(id: number) {
 
 export async function AtualizarAluno(aluno: Aluno) {
   if (
+    !aluno.id ||
     !aluno.nome ||
     !aluno.cpf ||
     !aluno.email ||
@@ -90,6 +92,7 @@ export async function AtualizarAluno(aluno: Aluno) {
     throw new Error("Preencha todos os campos para poder inserir no Banco!");
   }
   if (
+    typeof aluno.id !== "number" ||
     typeof aluno.nome !== "string" ||
     typeof aluno.cpf !== "string" ||
     typeof aluno.telefone !== "string" ||
@@ -120,6 +123,9 @@ export async function AtualizarAluno(aluno: Aluno) {
   ) {
     throw new Error("Data de nascimento inválida");
   }
+  if (!Number.isInteger(aluno.id) || aluno.id <= 0) {
+    throw new Error("Tipo do ID inválido")
+  }
   if (
     aluno.cpf.length !== 11 ||
     aluno.telefone.length !== 11 ||
@@ -135,4 +141,17 @@ export async function DeletarAluno(id: number) {
     throw new Error("Tipo do ID inválido");
   }
   return await DeletarAlunoPeloID(id);
+}
+export async function AtribuirTurma(id: number, id_turma: number) {
+  if (
+    !id ||
+    !id_turma ||
+    !Number.isInteger(id) ||
+    !Number.isInteger(id_turma) ||
+    id <= 0 ||
+    id_turma <= 0
+  ) {
+    throw new Error("IDs de tipo inválido");
+  }
+  return AtribuirTurmaPeloID(id, id_turma);
 }

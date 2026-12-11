@@ -5,7 +5,8 @@ const db = mysql.createPool({
     password: process.env.PASSDB || "root",
     host: process.env.HOSTDB || "localhost",
     port: Number(process.env.PORTDB) || 3306,
-    database: process.env.DBNAME || "SistemaEscola"
+    database: process.env.DBNAME || "SistemaEscola",
+    allowPublicKeyRetrieval: true
 })
 
 export default db;
