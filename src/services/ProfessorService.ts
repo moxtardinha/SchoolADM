@@ -67,7 +67,7 @@ export async function VerTodosProfessores() {
 }
 
 export async function VerProfessorPeloID(id: number) {
-  if (!Number.isInteger(id)) {
+  if (!Number.isInteger(id) || id <= 0) {
     throw new Error("Tipo do ID inválido!");
   }
   return await MostrarProfessorPeloID(id);
@@ -75,6 +75,7 @@ export async function VerProfessorPeloID(id: number) {
 
 export async function AtualizarProfessor(professor: Professor) {
   if (
+    !professor.id ||
     !professor.nome ||
     !professor.cpf ||
     !professor.email ||
@@ -87,6 +88,7 @@ export async function AtualizarProfessor(professor: Professor) {
     throw new Error("Preencha todos os campos para poder inserir no Banco!");
   }
   if (
+    typeof professor.id !== "number" ||
     typeof professor.nome !== "string" ||
     typeof professor.cpf !== "string" ||
     typeof professor.telefone !== "string" ||
@@ -101,6 +103,9 @@ export async function AtualizarProfessor(professor: Professor) {
   }
   if (!cpf.isValid(professor.cpf)) {
     throw new Error("CPF Em formato inválido");
+  }
+  if (professor.id <= 0) {
+    throw new Error("ID em formato inválido")
   }
   if (
     !validator.isEmail(professor.email) ||
@@ -120,7 +125,7 @@ export async function AtualizarProfessor(professor: Professor) {
   return await AtualizarProfessorPeloID(professor);
 }
 
-export async function MudarSenha(id: number, senha: string) {
+export async function MudarSenhaProfessor(id: number, senha: string) {
   if (!Number.isInteger(id) || !senha || id <= 0 || typeof senha !== "string") {
     throw new Error("ID ou Senha em tipos inválidos!");
   }

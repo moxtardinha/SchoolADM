@@ -126,7 +126,7 @@ export async function AtualizarDiretor(diretor: Diretor) {
   return await AtualizarDiretorPeloID(diretor);
 }
 
-export async function MudarSenha(id: number, senha: string) {
+export async function MudarSenhaDiretorPeloID(id: number, senha: string) {
   if (!Number.isInteger(id) || !senha || id <= 0 || typeof senha !== "string") {
     throw new Error("ID ou Senha em tipos inválidos!");
   }
@@ -137,7 +137,7 @@ export async function MudarSenha(id: number, senha: string) {
   return await AtualizarSenhaDiretorPeloID(id, novasenha);
 }
 
-export async function DeletarDiretor(id: number) {
+export async function DeletarDiretorService(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
     throw new Error("Tipo do ID inválido");
   }

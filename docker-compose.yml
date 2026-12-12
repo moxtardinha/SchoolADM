@@ -1,0 +1,16 @@
+services:
+  bancomysql:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mysqlescola
+    image: mysqlescola:latest
+    ports:
+     - 3306:3306
+    volumes:
+     - mysqlescola:/var/lib/mysql
+
+volumes:
+  mysqlescola:
+    
+    

@@ -147,7 +147,7 @@ CREATE TABLE `materias` (
 
 LOCK TABLES `materias` WRITE;
 /*!40000 ALTER TABLE `materias` DISABLE KEYS */;
-INSERT INTO `materias` VALUES (5,'Cincias'),(4,'Geografia'),(3,'Histria'),(6,'Ingls'),(1,'Matemtica'),(2,'Portugus');
+INSERT INTO `materias` VALUES (5,'Ciências'),(4,'Geografia'),(3,'História'),(6,'Inglês'),(1,'Matemática'),(2,'Português');
 /*!40000 ALTER TABLE `materias` ENABLE KEYS */;
 UNLOCK TABLES;
 
