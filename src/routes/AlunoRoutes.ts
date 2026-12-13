@@ -16,5 +16,7 @@ router.get("/", ListarAlunos);
 router.get("/:id", ListarAlunoPeloID);
 router.put("/:id", AtualizarAlunoController);
 router.delete("/:id", DeletarAlunoController);
-router.patch("/turma", AtribuirTurmaController); // ?id=1&idTurma=2
+router.patch("/turma", AtribuirTurmaController); //Usa query ?id=1&idTurma=2
+
+
 export default router;

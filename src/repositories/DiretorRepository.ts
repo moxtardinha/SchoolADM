@@ -19,13 +19,40 @@ export async function CriarDiretorRepositorie(diretor: CriarDiretor) {
 }
 
 export async function MostrarDiretores() {
-  const [query] = await db.execute("SELECT * FROM diretores");
-  return query;
+    const [query] = await db.execute(`
+        SELECT 
+            id,
+            nome,
+            cpf,
+            telefone,
+            email,
+            rua,
+            bairro,
+            cidade,
+            cadastrado_em
+        FROM diretores
+    `);
+
+    return query;
 }
 
 export async function MostrarDiretorPeloID(id: number) {
-  const [query] = await db.execute("SELECT * FROM diretores WHERE id=?", [id]);
-  return query;
+    const [query] = await db.execute(`
+        SELECT 
+            id,
+            nome,
+            cpf,
+            telefone,
+            email,
+            rua,
+            bairro,
+            cidade,
+            cadastrado_em
+        FROM diretores
+        WHERE id = ?
+    `, [id]);
+
+    return query;
 }
 
 export async function AtualizarDiretorPeloID(diretor: Diretor) {

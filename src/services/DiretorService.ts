@@ -9,7 +9,7 @@ import {
   DeletarDiretorPeloID,
   MostrarDiretores,
   MostrarDiretorPeloID,
-} from "../repositories/DiretorRepositorie.js";
+} from "../repositories/DiretorRepository.js";
 
 export async function CriarDiretorService(diretor: CriarDiretor) {
   if (

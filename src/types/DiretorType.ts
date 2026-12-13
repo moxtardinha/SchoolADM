@@ -1,3 +1,5 @@
+import type { RowDataPacket } from "mysql2";
+
 export interface CriarDiretor {
   nome: string;
   cpf: string;
@@ -23,4 +25,10 @@ export interface Diretor {
     cidade: string;
   };
   cadastradoEm: Date;
+}
+
+export interface DiretorLogin extends RowDataPacket {
+  id: number;
+  cpf: string;
+  senha: string;
 }

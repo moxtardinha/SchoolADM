@@ -8,7 +8,7 @@ import {
   MostrarAlunos,
   MostrarAlunoPeloID,
   AtribuirTurmaPeloID,
-} from "../repositories/AlunoRepositorie.js";
+} from "../repositories/AlunoRepository.js";
 
 export async function CriarAlunoService(aluno: CriarAluno) {
   if (

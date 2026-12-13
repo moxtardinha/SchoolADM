@@ -9,7 +9,7 @@ import {
   DeletarProfessorPeloID,
   MostrarProfessores,
   MostrarProfessorPeloID,
-} from "../repositories/ProfessorRepositorie.js";
+} from "../repositories/ProfessorRepository.js";
 
 export async function CriarProfessorService(professor: CriarProfessor) {
   if (

@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 26.10.0, for Linux (x86_64)
+-- MySQL dump 10.13  Distrib 9.7.4, for Linux (x86_64)
 --
 -- Host: localhost    Database: SistemaEscola
 -- ------------------------------------------------------
--- Server version	26.10.0
+-- Server version	9.7.4
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -21,7 +21,8 @@ SET @@SESSION.SQL_LOG_BIN= 0;
 -- GTID state at the beginning of the backup 
 --
 
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '9d855f09-f400-11f1-a96c-f2a559acce24:1-26';
+SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '0b02b5f2-f5a9-11f1-8c81-0a586025a53d:1-19,
+9d855f09-f400-11f1-a96c-f2a559acce24:1-26';
 
 --
 -- Table structure for table `alunos`
@@ -46,7 +47,7 @@ CREATE TABLE `alunos` (
   UNIQUE KEY `cpf` (`cpf`),
   KEY `idx_alunos_id_turma` (`id_turma`),
   CONSTRAINT `fk_alunos_turmas` FOREIGN KEY (`id_turma`) REFERENCES `turmas` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -55,6 +56,7 @@ CREATE TABLE `alunos` (
 
 LOCK TABLES `alunos` WRITE;
 /*!40000 ALTER TABLE `alunos` DISABLE KEYS */;
+INSERT INTO `alunos` VALUES (1,'Arthur Godoi','52998224725','16991234569','arthur@gmail.com','2010-05-19','Rua das Flores','Centro','Ribeirão Preto',NULL,'2026-12-11 22:41:20');
 /*!40000 ALTER TABLE `alunos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -76,10 +78,11 @@ CREATE TABLE `diretores` (
   `bairro` varchar(100) NOT NULL,
   `cidade` varchar(100) NOT NULL,
   `cadastrado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `ativo` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `cpf` (`cpf`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -88,6 +91,7 @@ CREATE TABLE `diretores` (
 
 LOCK TABLES `diretores` WRITE;
 /*!40000 ALTER TABLE `diretores` DISABLE KEYS */;
+INSERT INTO `diretores` VALUES (2,'Ana Souza','52998224725','16991234565','ana@email.com','$argon2id$v=19$m=65536,t=3,p=4$+aENgKrgiBnQzbD0zSP/xw$ZOx4fS9XXPfo8gQO86gdUJK4lPY/x5ndPLAQqPRoDXM','Rua A','Centro','Ribeirão Preto','2026-12-12 04:51:45',0);
 /*!40000 ALTER TABLE `diretores` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -147,7 +151,7 @@ CREATE TABLE `materias` (
 
 LOCK TABLES `materias` WRITE;
 /*!40000 ALTER TABLE `materias` DISABLE KEYS */;
-INSERT INTO `materias` VALUES (5,'Ciências'),(4,'Geografia'),(3,'História'),(6,'Inglês'),(1,'Matemática'),(2,'Português');
+INSERT INTO `materias` VALUES (5,'Cincias'),(4,'Geografia'),(3,'Histria'),(6,'Ingls'),(1,'Matemtica'),(2,'Portugus');
 /*!40000 ALTER TABLE `materias` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -204,10 +208,11 @@ CREATE TABLE `professores` (
   `bairro` varchar(100) NOT NULL,
   `cidade` varchar(100) NOT NULL,
   `cadastrado_em` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `ativo` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `cpf` (`cpf`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -216,6 +221,7 @@ CREATE TABLE `professores` (
 
 LOCK TABLES `professores` WRITE;
 /*!40000 ALTER TABLE `professores` DISABLE KEYS */;
+INSERT INTO `professores` VALUES (2,'João Pereira','52998224725','16991234567','joao@email.com','$argon2id$v=19$m=65536,t=3,p=4$/RN6aJkPufSA39A1uNiWNg$XrREaPPgYxC8RXn6IJ2aqpNbZRtZVOO7cpe/jLW0L7g','Rua A','Centro','Ribeirão Preto','2026-12-12 03:13:23',0);
 /*!40000 ALTER TABLE `professores` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -268,10 +274,6 @@ LOCK TABLES `turmas` WRITE;
 /*!40000 ALTER TABLE `turmas` DISABLE KEYS */;
 /*!40000 ALTER TABLE `turmas` ENABLE KEYS */;
 UNLOCK TABLES;
-
---
--- Dumping routines for database 'SistemaEscola'
---
 SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -283,4 +285,4 @@ SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11  3:27:47
+-- Dump completed on 2026-12-12 21:25:59
