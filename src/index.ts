@@ -33,7 +33,6 @@ app.use(corsPolicy);
 app.use("/alunos", AlunosRoutes);
 app.use("/professores", ProfessoresRoutes);
 app.use("/diretores", DiretoresRoutes);
-
 app.listen(PORT, () => {
   console.log(`SERVIDOR RODANDO NA PORTA: ${PORT}`);
 });

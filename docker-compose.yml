@@ -6,10 +6,12 @@ services:
     container_name: mysqlescola
     image: mysqlescola:latest
     ports:
-     - 3306:3306
+     - "127.0.0.1:3306:3306"
     volumes:
      - mysqlescola:/var/lib/mysql
-
+    environment:
+      - MYSQL_DATABASE=${MYSQL_DATABASE_NAME}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD}
 volumes:
   mysqlescola:
     

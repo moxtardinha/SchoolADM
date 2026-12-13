@@ -50,9 +50,11 @@ export async function LoginProfessorService(cpfprofessor: string, senha: string)
     throw new Error("CPF ou senha inválidos");
   }
   const professor = await LogarProfessorRepository(cpfprofessor);
-  const hash = professor ? professor.senha : await argon2.hash(senha);
-  const senhaCorreta = await argon2.verify(hash, senha);
-  if (!professor || !senhaCorreta) {
+  if (!professor) {
+    throw new Error("CPF ou senha inválidos");
+  }
+  const senhaCorreta = await argon2.verify(professor.senha, senha);
+  if (!senhaCorreta) {
     throw new Error("CPF ou senha inválidos");
   }
   const jwttoken = await gerarToken(professor.id, "professor");
@@ -61,7 +63,6 @@ export async function LoginProfessorService(cpfprofessor: string, senha: string)
     jwttoken,
   };
 }
-
 export async function AtivarDiretorService(cpfdiretor: string) {
   if (
     typeof cpfdiretor !== "string" ||

@@ -29,7 +29,8 @@ export async function MostrarDiretores() {
             rua,
             bairro,
             cidade,
-            cadastrado_em
+            cadastrado_em,
+            ativo
         FROM diretores
     `);
 
@@ -47,7 +48,8 @@ export async function MostrarDiretorPeloID(id: number) {
             rua,
             bairro,
             cidade,
-            cadastrado_em
+            cadastrado_em,
+            ativo
         FROM diretores
         WHERE id = ?
     `, [id]);

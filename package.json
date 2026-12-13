@@ -9,7 +9,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsx watch src/index.ts",
-    "start": "node build/index.js"
+    "start": "node build/index.js",
+    "initialRegister": "tsx src/scripts/initialRegister.ts"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
