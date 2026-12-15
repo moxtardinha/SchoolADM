@@ -2,10 +2,11 @@ import "dotenv/config";
 import express from "express";
 import morgan from "morgan";
 import AlunosRoutes from "./routes/AlunoRoutes.js";
-import ProfessoresRoutes from "./routes/ProfessorRoutes.js"
-import DiretoresRoutes from "./routes/DiretorRoutes.js"
+import ProfessoresRoutes from "./routes/ProfessorRoutes.js";
+import DiretoresRoutes from "./routes/DiretorRoutes.js";
+import AuthRoutes from './routes/AuthRoutes.js';
 import { rateLimit } from "express-rate-limit";
-import cookieparser from "cookie-parser"
+import cookieparser from "cookie-parser";
 import cors from "cors";
 import helmet from "helmet";
 const PORT = process.env.PORT || 5000;
@@ -30,6 +31,7 @@ app.use(express.json({ limit: "15kb" }));
 app.use(globalLimiter);
 app.use(protections);
 app.use(corsPolicy);
+app.use(AuthRoutes)
 app.use("/alunos", AlunosRoutes);
 app.use("/professores", ProfessoresRoutes);
 app.use("/diretores", DiretoresRoutes);

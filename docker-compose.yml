@@ -10,7 +10,7 @@ services:
     volumes:
      - mysqlescola:/var/lib/mysql
     environment:
-      - MYSQL_DATABASE=${MYSQL_DATABASE_NAME}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
       - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD}
 volumes:
   mysqlescola:

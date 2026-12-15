@@ -49,11 +49,11 @@ export async function ContarDiretoresAtivosRepository() {
 }
 
 export async function ListarDiretoresPendentesRepository() {
-    const [query] = await db.execute<RowDataPacket[]>("SELECT id, nome, cpf, cadastradoEm FROM diretores WHERE ativo=false");
+    const [query] = await db.execute<RowDataPacket[]>("SELECT id, nome, cpf, cadastrado_em FROM diretores WHERE ativo=false");
     return query;
 }
 
 export async function ListarProfessoresPendentesRepository() {
-    const [query] = await db.execute<RowDataPacket[]>("SELECT id, nome, cpf, cadastradoem FROM professores WHERE ativo=false");
+    const [query] = await db.execute<RowDataPacket[]>("SELECT id, nome, cpf, cadastrado_em FROM professores WHERE ativo=false");
     return query;
 }
