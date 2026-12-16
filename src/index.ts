@@ -5,6 +5,11 @@ import AlunosRoutes from "./routes/AlunoRoutes.js";
 import ProfessoresRoutes from "./routes/ProfessorRoutes.js";
 import DiretoresRoutes from "./routes/DiretorRoutes.js";
 import AuthRoutes from './routes/AuthRoutes.js';
+import TurmaRoutes from './routes/TurmaRoutes.js'
+import OcorrenciaRoutes from './routes/OcorrenciaRoutes.js'
+import FrequenciaRoutes from './routes/FrequenciaRoutes.js'
+import ProfessoresTurmasRoutes from "./routes/ProfessorTurmaRoutes.js";
+import { somenteDiretor } from "./middlewares/AuthCheck.js";
 import { rateLimit } from "express-rate-limit";
 import cookieparser from "cookie-parser";
 import type { Request, Response } from "express";
@@ -35,9 +40,12 @@ app.use(protections);
 app.use(corsPolicy);
 app.use("/auth", AuthRoutes)
 app.use("/alunos", autenticar,AlunosRoutes);
-app.use("/professores", autenticar,ProfessoresRoutes);
-app.use("/diretores", autenticar,DiretoresRoutes);
-app.use("/turmas", autenticar, )
+app.use("/professores", ProfessoresRoutes);
+app.use("/diretores", DiretoresRoutes);
+app.use("/turmas", autenticar, TurmaRoutes);
+app.use("/ocorrencias", autenticar,OcorrenciaRoutes);
+app.use("/frequencias", FrequenciaRoutes);
+app.use("/professoresturmas", autenticar, somenteDiretor, ProfessoresTurmasRoutes);
 app.use((req: Request, res: Response) => {
   return res.status(404).json({ message: "Rota não encontrada" });
 });
