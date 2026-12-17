@@ -23,7 +23,7 @@ export async function CriarAlunoService(aluno: CriarAluno) {
     typeof aluno.endereco.bairro !== "string" ||
     typeof aluno.endereco.cidade !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (
     !aluno.nome ||
@@ -36,31 +36,32 @@ export async function CriarAlunoService(aluno: CriarAluno) {
     !aluno.endereco.bairro ||
     !aluno.endereco.cidade
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (!cpf.isValid(aluno.cpf)) {
-    throw new Error("CPF Em formato inválido");
+    return { message: "CPF Em formato inválido", httpStatus: 400 };
   }
   if (
     !validator.isEmail(aluno.email) ||
     !validator.isMobilePhone(aluno.telefone, "pt-BR")
   ) {
-    throw new Error(
-      "Email ou telefone em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
-    );
+    return {
+      message: "Email ou telefone em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
+      httpStatus: 400,
+    };
   }
   if (
     isNaN(aluno.dataNascimento.getTime()) ||
     aluno.dataNascimento.getTime() > Date.now()
   ) {
-    throw new Error("Data de nascimento inválida");
+    return { message: "Data de nascimento inválida", httpStatus: 400 };
   }
   if (
     aluno.cpf.length !== 11 ||
     aluno.telefone.length !== 11 ||
     aluno.nome.length < 5
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   return await CriarAlunoRepositorie(aluno);
 }
@@ -71,7 +72,7 @@ export async function VerTodosAlunos() {
 
 export async function VerAlunoPeloID(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarAlunoPeloID(id);
 }
@@ -89,7 +90,7 @@ export async function AtualizarAluno(aluno: Aluno) {
     !aluno.endereco.bairro ||
     !aluno.endereco.cidade
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     typeof aluno.id !== "number" ||
@@ -104,41 +105,42 @@ export async function AtualizarAluno(aluno: Aluno) {
     typeof aluno.endereco.bairro !== "string" ||
     typeof aluno.endereco.cidade !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!cpf.isValid(aluno.cpf)) {
-    throw new Error("CPF Em formato inválido");
+    return { message: "CPF Em formato inválido", httpStatus: 400 };
   }
   if (
     !validator.isEmail(aluno.email) ||
     !validator.isMobilePhone(aluno.telefone, "pt-BR")
   ) {
-    throw new Error(
-      "Email ou telefone em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
-    );
+    return {
+      message: "Email ou telefone em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
+      httpStatus: 400,
+    };
   }
   if (
     isNaN(aluno.dataNascimento.getTime()) ||
     aluno.dataNascimento.getTime() > Date.now()
   ) {
-    throw new Error("Data de nascimento inválida");
+    return { message: "Data de nascimento inválida", httpStatus: 400 };
   }
   if (!Number.isInteger(aluno.id) || aluno.id <= 0) {
-    throw new Error("Tipo do ID inválido")
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   if (
     aluno.cpf.length !== 11 ||
     aluno.telefone.length !== 11 ||
     aluno.nome.length < 5
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   return await AtualizarAlunoPeloID(aluno);
 }
 
 export async function DeletarAluno(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido");
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   return await DeletarAlunoPeloID(id);
 }
@@ -151,7 +153,7 @@ export async function AtribuirTurma(id: number, id_turma: number) {
     id <= 0 ||
     id_turma <= 0
   ) {
-    throw new Error("IDs de tipo inválido");
+    return { message: "IDs de tipo inválido", httpStatus: 400 };
   }
   return AtribuirTurmaPeloID(id, id_turma);
 }

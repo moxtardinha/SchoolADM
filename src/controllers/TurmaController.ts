@@ -6,6 +6,9 @@ export async function CriarTurmaController(req: Request, res: Response) {
     try {
         const turma: CriarTurma = req.body
         const novaTurma = await CriarTurmaService(turma)
+        if ("httpStatus" in novaTurma) {
+            return res.status(novaTurma.httpStatus).json({ message: novaTurma.message })
+        }
         return res.status(201).json(novaTurma)
     }catch(error) {
         console.log(error)
@@ -27,6 +30,9 @@ export async function ListarTurmaPeloID(req: Request, res: Response) {
     try {
         const id: number = Number(req.params.id)
         const turma = await VerTurmaPeloID(id)
+        if ("httpStatus" in turma) {
+            return res.status(turma.httpStatus).json({ message: turma.message })
+        }
         return res.status(200).json(turma)
     }catch(error) {
         console.log(error)
@@ -41,6 +47,9 @@ export async function AtualizarTurmaController(req: Request, res: Response) {
             id: Number(req.params.id)
         }
         const resultado = await AtualizarTurma(turma)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
@@ -52,6 +61,9 @@ export async function DeletarTurmaController(req: Request, res: Response) {
     try {
         const id: number = Number(req.params.id)
         const resultado = await DeletarTurma(id)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)

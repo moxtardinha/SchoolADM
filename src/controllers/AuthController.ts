@@ -14,6 +14,9 @@ export async function LogarDiretorController(req: Request, res: Response) {
     try {
         const { cpf, senha } = req.body;
         const resultado = await LoginDiretorService(cpf, senha);
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message });
+        }
         res.cookie("auth_token", resultado.jwttoken, {
             httpOnly: true,
             sameSite: "lax",
@@ -32,6 +35,9 @@ export async function LogarProfessorController(req: Request, res: Response) {
     try {
         const { cpf, senha } = req.body;
         const resultado = await LoginProfessorService(cpf, senha);
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message });
+        }
         res.cookie("auth_token", resultado.jwttoken, {
             httpOnly: true,
             sameSite: "lax",
@@ -59,6 +65,9 @@ export async function DeslogarController(req: Request, res: Response) {
 export async function AtivarDiretorController(req: Request, res: Response) {
     try {
         const resultado = await AtivarDiretorService(req.body.cpf)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
@@ -69,6 +78,9 @@ export async function AtivarDiretorController(req: Request, res: Response) {
 export async function AtivarProfessorController(req: Request, res: Response) {
     try {
         const resultado = await AtivarProfessorService(req.body.cpf)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
@@ -79,6 +91,9 @@ export async function AtivarProfessorController(req: Request, res: Response) {
 export async function InativarDiretorController(req: Request, res: Response) {
     try {
         const resultado = await InativarDiretorService(req.body.cpf)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
@@ -89,6 +104,9 @@ export async function InativarDiretorController(req: Request, res: Response) {
 export async function InativarProfessorController(req: Request, res: Response) {
     try {
         const resultado = await InativarProfessorService(req.body.cpf)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)

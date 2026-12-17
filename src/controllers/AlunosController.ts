@@ -9,6 +9,9 @@ export async function CriarAluno(req: Request, res: Response) {
             dataNascimento: new Date(req.body.dataNascimento)
         }
         const novoAluno = await CriarAlunoService(aluno)
+        if ("httpStatus" in novoAluno) {
+            return res.status(novoAluno.httpStatus).json({ message: novoAluno.message })
+        }
         return res.status(201).json(novoAluno);
     }catch(error) {
         console.log(error)
@@ -30,6 +33,9 @@ export async function ListarAlunoPeloID(req: Request, res: Response) {
     try {
         const id: number = Number(req.params.id)
         const aluno = await VerAlunoPeloID(id);
+        if ("httpStatus" in aluno) {
+            return res.status(aluno.httpStatus).json({ message: aluno.message })
+        }
         return res.status(200).json(aluno)
     }catch(error) {
         console.log(error)
@@ -45,6 +51,9 @@ export async function AtualizarAlunoController(req: Request, res: Response) {
             dataNascimento: new Date(req.body.dataNascimento)
         }
         const resultado = await AtualizarAluno(aluno);
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
@@ -55,6 +64,9 @@ export async function DeletarAlunoController(req: Request, res: Response) {
     try {
         const id: number = Number(req.params.id)
         const resultado = await DeletarAluno(id)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
@@ -67,6 +79,9 @@ export async function AtribuirTurmaController(req: Request, res: Response) {
         const id: number = Number(req.query.id)
         const idTurma: number = Number(req.query.idTurma)
         const resultado = await AtribuirTurma(id, idTurma)
+        if ("httpStatus" in resultado) {
+            return res.status(resultado.httpStatus).json({ message: resultado.message })
+        }
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)
