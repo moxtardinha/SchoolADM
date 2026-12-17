@@ -40,12 +40,12 @@ app.use(protections);
 app.use(corsPolicy);
 app.use("/auth", AuthRoutes)
 app.use("/alunos", autenticar,AlunosRoutes);
-app.use("/professores", ProfessoresRoutes);
-app.use("/diretores", DiretoresRoutes);
+app.use("/professores", autenticar, somenteDiretor,ProfessoresRoutes);
+app.use("/diretores", autenticar, somenteDiretor,DiretoresRoutes);
 app.use("/turmas", autenticar, TurmaRoutes);
 app.use("/ocorrencias", autenticar,OcorrenciaRoutes);
-app.use("/frequencias", FrequenciaRoutes);
-app.use("/professoresturmas", autenticar, somenteDiretor, ProfessoresTurmasRoutes);
+app.use("/frequencias", autenticar,FrequenciaRoutes);
+app.use("/professores-turmas", autenticar, somenteDiretor, ProfessoresTurmasRoutes);
 app.use((req: Request, res: Response) => {
   return res.status(404).json({ message: "Rota não encontrada" });
 });

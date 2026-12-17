@@ -56,7 +56,7 @@ src/
 
 # API Escola: Documentação das Rotas
 
-Base URL (local): `http://localhost:3000`
+Base URL (local): `http://localhost:5000`
 
 ## Acesso e autenticação
 
