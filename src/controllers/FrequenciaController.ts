@@ -8,7 +8,7 @@ export async function CriarFrequenciaController(req: Request, res: Response) {
             ...req.body,
             dataAula: new Date(req.body.dataAula)
         }
-        const novaFrequencia = await CriarFrequenciaService(frequencia)
+        const novaFrequencia = await CriarFrequenciaService(frequencia, req.usuario!)
         return res.status(201).json(novaFrequencia)
     }catch(error) {
         console.log(error)
@@ -54,7 +54,7 @@ export async function AtualizarFrequenciaController(req: Request, res: Response)
             ...req.body,
             id: Number(req.params.id)
         }
-        const resultado = await AtualizarFrequencia(frequencia)
+        const resultado = await AtualizarFrequencia(frequencia, req.usuario!)
         return res.status(200).json(resultado)
     }catch(error) {
         console.log(error)

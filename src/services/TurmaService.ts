@@ -9,19 +9,19 @@ import {
 
 export async function CriarTurmaService(turma: CriarTurma) {
   if (typeof turma.nome !== "string" || typeof turma.ano !== "number") {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!turma.nome || !turma.ano) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (!Number.isInteger(turma.ano)) {
-    throw new Error("Ano em formato inválido");
+    return { message: "Ano em formato inválido", httpStatus: 400 };
   }
   if (turma.nome.length < 2 || turma.nome.length > 100) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   if (turma.ano < 2000 || turma.ano > new Date().getFullYear() + 1) {
-    throw new Error("Ano fora do intervalo permitido");
+    return { message: "Ano fora do intervalo permitido", httpStatus: 400 };
   }
   return await CriarTurmaRepositorie(turma);
 }
@@ -32,40 +32,40 @@ export async function VerTodasTurmas() {
 
 export async function VerTurmaPeloID(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarTurmaPeloID(id);
 }
 
 export async function AtualizarTurma(turma: Turma) {
   if (!turma.id || !turma.nome || !turma.ano) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     typeof turma.id !== "number" ||
     typeof turma.nome !== "string" ||
     typeof turma.ano !== "number"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!Number.isInteger(turma.id) || turma.id <= 0) {
-    throw new Error("ID em formato inválido");
+    return { message: "ID em formato inválido", httpStatus: 400 };
   }
   if (!Number.isInteger(turma.ano)) {
-    throw new Error("Ano em formato inválido");
+    return { message: "Ano em formato inválido", httpStatus: 400 };
   }
   if (turma.nome.length < 2 || turma.nome.length > 100) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   if (turma.ano < 2000 || turma.ano > new Date().getFullYear() + 1) {
-    throw new Error("Ano fora do intervalo permitido");
+    return { message: "Ano fora do intervalo permitido", httpStatus: 400 };
   }
   return await AtualizarTurmaPeloID(turma);
 }
 
 export async function DeletarTurma(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido");
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   return await DeletarTurmaPeloID(id);
 }

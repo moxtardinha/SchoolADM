@@ -24,7 +24,7 @@ export async function CriarProfessorService(professor: CriarProfessor) {
     typeof professor.endereco.bairro !== "string" ||
     typeof professor.endereco.cidade !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (
     !professor.nome ||
@@ -37,18 +37,19 @@ export async function CriarProfessorService(professor: CriarProfessor) {
     !professor.endereco.bairro ||
     !professor.endereco.cidade
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (!cpf.isValid(professor.cpf)) {
-    throw new Error("CPF Em formato inválido");
+    return { message: "CPF Em formato inválido", httpStatus: 400 };
   }
   if (
     !validator.isEmail(professor.email) ||
     !validator.isMobilePhone(professor.telefone, "pt-BR")
   ) {
-    throw new Error(
-      "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
-    );
+    return {
+      message: "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
+      httpStatus: 400,
+    };
   }
   if (
     professor.cpf.length !== 11 ||
@@ -56,7 +57,7 @@ export async function CriarProfessorService(professor: CriarProfessor) {
     professor.nome.length < 5 ||
     professor.senha.length < 5
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   const senhahash = await argon2.hash(professor.senha);
   professor.senha = senhahash;
@@ -68,7 +69,7 @@ export async function VerTodosProfessores() {
 
 export async function VerProfessorPeloID(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarProfessorPeloID(id);
 }
@@ -85,7 +86,7 @@ export async function AtualizarProfessor(professor: Professor) {
     !professor.endereco.bairro ||
     !professor.endereco.cidade
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     typeof professor.id !== "number" ||
@@ -99,38 +100,39 @@ export async function AtualizarProfessor(professor: Professor) {
     typeof professor.endereco.bairro !== "string" ||
     typeof professor.endereco.cidade !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!cpf.isValid(professor.cpf)) {
-    throw new Error("CPF Em formato inválido");
+    return { message: "CPF Em formato inválido", httpStatus: 400 };
   }
   if (professor.id <= 0) {
-    throw new Error("ID em formato inválido")
+    return { message: "ID em formato inválido", httpStatus: 400 };
   }
   if (
     !validator.isEmail(professor.email) ||
     !validator.isMobilePhone(professor.telefone, "pt-BR")
   ) {
-    throw new Error(
-      "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
-    );
+    return {
+      message: "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
+      httpStatus: 400,
+    };
   }
   if (
     professor.cpf.length !== 11 ||
     professor.telefone.length !== 11 ||
     professor.nome.length < 5
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   return await AtualizarProfessorPeloID(professor);
 }
 
 export async function MudarSenhaProfessor(id: number, senha: string) {
   if (!Number.isInteger(id) || !senha || id <= 0 || typeof senha !== "string") {
-    throw new Error("ID ou Senha em tipos inválidos!");
+    return { message: "ID ou Senha em tipos inválidos!", httpStatus: 400 };
   }
   if (senha.length < 5) {
-    throw new Error("Senha com menos de 5 caracteres não suportada");
+    return { message: "Senha com menos de 5 caracteres não suportada", httpStatus: 400 };
   }
   const novasenha = await argon2.hash(senha);
   return await AtualizarSenhaProfessorPeloID(id, novasenha);
@@ -138,7 +140,7 @@ export async function MudarSenhaProfessor(id: number, senha: string) {
 
 export async function DeletarProfessor(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido");
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   return await DeletarProfessorPeloID(id);
 }

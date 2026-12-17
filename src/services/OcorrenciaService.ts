@@ -17,7 +17,7 @@ export async function CriarOcorrenciaService(ocorrencia: CriarOcorrencia) {
     typeof ocorrencia.descricao !== "string" ||
     typeof ocorrencia.tipo !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (
     !ocorrencia.alunoId ||
@@ -27,7 +27,7 @@ export async function CriarOcorrenciaService(ocorrencia: CriarOcorrencia) {
     !ocorrencia.descricao ||
     !ocorrencia.tipo
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     !Number.isInteger(ocorrencia.alunoId) ||
@@ -37,12 +37,12 @@ export async function CriarOcorrenciaService(ocorrencia: CriarOcorrencia) {
     ocorrencia.turmaId <= 0 ||
     ocorrencia.professorId <= 0
   ) {
-    throw new Error("IDs em formato inválido");
+    return { message: "IDs em formato inválido", httpStatus: 400 };
   }
   if (
     !["DISCIPLINAR", "PEDAGOGICA", "POSITIVA", "OUTRA"].includes(ocorrencia.tipo)
   ) {
-    throw new Error("Tipo de ocorrência inválido");
+    return { message: "Tipo de ocorrência inválido", httpStatus: 400 };
   }
   if (
     ocorrencia.titulo.length < 3 ||
@@ -50,7 +50,7 @@ export async function CriarOcorrenciaService(ocorrencia: CriarOcorrencia) {
     ocorrencia.descricao.length < 5 ||
     ocorrencia.descricao.length > 2000
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   return await CriarOcorrenciaRepositorie(ocorrencia);
 }
@@ -61,14 +61,14 @@ export async function VerTodasOcorrencias() {
 
 export async function VerOcorrenciaPeloID(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarOcorrenciaPeloID(id);
 }
 
 export async function VerOcorrenciasPeloAluno(alunoId: number) {
   if (!Number.isInteger(alunoId) || alunoId <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarOcorrenciasPeloAlunoID(alunoId);
 }
@@ -80,7 +80,7 @@ export async function AtualizarOcorrencia(ocorrencia: Ocorrencia) {
     !ocorrencia.descricao ||
     !ocorrencia.tipo
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     typeof ocorrencia.id !== "number" ||
@@ -88,15 +88,15 @@ export async function AtualizarOcorrencia(ocorrencia: Ocorrencia) {
     typeof ocorrencia.descricao !== "string" ||
     typeof ocorrencia.tipo !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!Number.isInteger(ocorrencia.id) || ocorrencia.id <= 0) {
-    throw new Error("ID em formato inválido");
+    return { message: "ID em formato inválido", httpStatus: 400 };
   }
   if (
     !["DISCIPLINAR", "PEDAGOGICA", "POSITIVA", "OUTRA"].includes(ocorrencia.tipo)
   ) {
-    throw new Error("Tipo de ocorrência inválido");
+    return { message: "Tipo de ocorrência inválido", httpStatus: 400 };
   }
   if (
     ocorrencia.titulo.length < 3 ||
@@ -104,14 +104,14 @@ export async function AtualizarOcorrencia(ocorrencia: Ocorrencia) {
     ocorrencia.descricao.length < 5 ||
     ocorrencia.descricao.length > 2000
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   return await AtualizarOcorrenciaPeloID(ocorrencia);
 }
 
 export async function DeletarOcorrencia(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido");
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   return await DeletarOcorrenciaPeloID(id);
 }

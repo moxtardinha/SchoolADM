@@ -24,7 +24,7 @@ export async function CriarDiretorService(diretor: CriarDiretor) {
     typeof diretor.endereco.bairro !== "string" ||
     typeof diretor.endereco.cidade !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (
     !diretor.nome ||
@@ -37,18 +37,19 @@ export async function CriarDiretorService(diretor: CriarDiretor) {
     !diretor.endereco.bairro ||
     !diretor.endereco.cidade
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (!cpf.isValid(diretor.cpf)) {
-    throw new Error("CPF Em formato inválido");
+    return { message: "CPF Em formato inválido", httpStatus: 400 };
   }
   if (
     !validator.isEmail(diretor.email) ||
     !validator.isMobilePhone(diretor.telefone, "pt-BR")
   ) {
-    throw new Error(
-      "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
-    );
+    return {
+      message: "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
+      httpStatus: 400,
+    };
   }
   if (
     diretor.cpf.length !== 11 ||
@@ -56,7 +57,7 @@ export async function CriarDiretorService(diretor: CriarDiretor) {
     diretor.nome.length < 5 ||
     diretor.senha.length < 5
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   const senhahash = await argon2.hash(diretor.senha);
   diretor.senha = senhahash;
@@ -69,7 +70,7 @@ export async function VerTodosDiretores() {
 
 export async function VerDiretorPeloID(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarDiretorPeloID(id);
 }
@@ -86,7 +87,7 @@ export async function AtualizarDiretor(diretor: Diretor) {
     !diretor.endereco.bairro ||
     !diretor.endereco.cidade
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     typeof diretor.id !== "number" ||
@@ -100,38 +101,39 @@ export async function AtualizarDiretor(diretor: Diretor) {
     typeof diretor.endereco.bairro !== "string" ||
     typeof diretor.endereco.cidade !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!Number.isInteger(diretor.id) || diretor.id <= 0) {
-    throw new Error("ID em formato inválido")
+    return { message: "ID em formato inválido", httpStatus: 400 };
   }
   if (!cpf.isValid(diretor.cpf)) {
-    throw new Error("CPF Em formato inválido");
+    return { message: "CPF Em formato inválido", httpStatus: 400 };
   }
   if (
     !validator.isEmail(diretor.email) ||
     !validator.isMobilePhone(diretor.telefone, "pt-BR")
   ) {
-    throw new Error(
-      "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
-    );
+    return {
+      message: "Email ou senha em formatos inválidos, Telefone deve atender aos padrões brasileiros sem máscaras",
+      httpStatus: 400,
+    };
   }
   if (
     diretor.cpf.length !== 11 ||
     diretor.telefone.length !== 11 ||
     diretor.nome.length < 5
   ) {
-    throw new Error("Tamanho dos dados Inválidos");
+    return { message: "Tamanho dos dados Inválidos", httpStatus: 400 };
   }
   return await AtualizarDiretorPeloID(diretor);
 }
 
 export async function MudarSenhaDiretorPeloID(id: number, senha: string) {
   if (!Number.isInteger(id) || !senha || id <= 0 || typeof senha !== "string") {
-    throw new Error("ID ou Senha em tipos inválidos!");
+    return { message: "ID ou Senha em tipos inválidos!", httpStatus: 400 };
   }
   if (senha.length < 5) {
-    throw new Error("Senha com menos de 5 caracteres não suportada");
+    return { message: "Senha com menos de 5 caracteres não suportada", httpStatus: 400 };
   }
   const novasenha = await argon2.hash(senha);
   return await AtualizarSenhaDiretorPeloID(id, novasenha);
@@ -139,7 +141,7 @@ export async function MudarSenhaDiretorPeloID(id: number, senha: string) {
 
 export async function DeletarDiretorService(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido");
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   return await DeletarDiretorPeloID(id);
 }

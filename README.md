@@ -20,9 +20,9 @@ O projeto tem como objetivo oferecer funcionalidades para gerenciamento de aluno
 - [x] Cadastro e gerenciamento de diretores.
 - [x] Gerenciamento de turmas.
 - [x] Autenticação e controle de permissões.
-- [ ] Vínculo de professores com turmas.
-- [ ] Registro de frequência dos alunos.
-- [ ] Gerenciamento de ocorrências escolares.
+- [x] Vínculo de professores com turmas.
+- [x] Registro de frequência dos alunos.
+- [x] Gerenciamento de ocorrências escolares.
 - [ ] Upload de foto do aluno.
 - [ ] Extração de informações de documentos utilizando IA (OCR).
 
@@ -196,6 +196,94 @@ Todas as rotas exigem login. Leitura para qualquer usuário logado, escrita some
 | DELETE | `/turmas/:id` | Diretor | nenhum | Remove a turma |
 
 Exemplo: `{ "nome": "1º A", "ano": 2026 }`. O `ano` é um inteiro entre 2000 e o ano atual + 1.
+
+---
+---
+
+## Ocorrências (`/ocorrencias`)
+
+Todas as rotas exigem login. O `professorId` nunca vai no body: ele é preenchido pelo servidor a partir do token de quem está logado.
+
+| Método | Rota | Acesso | Body | Descrição |
+|---|---|---|---|---|
+| POST | `/ocorrencias` | Logado (professor) | ocorrência completa | Registra uma ocorrência (`201`) |
+| GET | `/ocorrencias` | Diretor | nenhum | Lista todas |
+| GET | `/ocorrencias/aluno/:alunoId` | Logado | nenhum | Lista as ocorrências de um aluno |
+| GET | `/ocorrencias/:id` | Logado | nenhum | Busca por id |
+| PUT | `/ocorrencias/:id` | Logado | `{ "titulo", "descricao", "tipo" }` | Atualiza título, descrição e tipo |
+| DELETE | `/ocorrencias/:id` | Diretor | nenhum | Remove a ocorrência |
+
+Body de ocorrência:
+
+```json
+{
+  "alunoId": 1,
+  "turmaId": 1,
+  "titulo": "Conversa em sala",
+  "descricao": "Aluno conversou durante a explicação.",
+  "tipo": "DISCIPLINAR"
+}
+```
+
+| Campo | Regra |
+|---|---|
+| `tipo` | `DISCIPLINAR`, `PEDAGOGICA`, `POSITIVA` ou `OUTRA` |
+| `titulo` | 3 a 150 caracteres |
+| `descricao` | 5 a 2000 caracteres |
+| `alunoId`, `turmaId` | inteiros positivos de registros existentes |
+
+No PUT, aluno, turma, professor e data da ocorrência não mudam. As respostas de leitura usam os nomes das colunas do banco (`aluno_id`, `turma_id`, `professor_id`, `data_ocorrencia`).
+
+---
+
+## Frequências (`/frequencias`)
+
+Todas as rotas exigem login.
+
+| Método | Rota | Acesso | Body | Descrição |
+|---|---|---|---|---|
+| POST | `/frequencias` | Logado | frequência completa | Lança a frequência de um aluno (`201`) |
+| GET | `/frequencias` | Diretor | nenhum | Lista todas |
+| GET | `/frequencias/aluno/:alunoId` | Logado | nenhum | Lista as frequências de um aluno |
+| GET | `/frequencias/:id` | Logado | nenhum | Busca por id |
+| PUT | `/frequencias/:id` | Logado | `{ "status" }` | Corrige o status |
+| DELETE | `/frequencias/:id` | Diretor | nenhum | Remove o registro |
+
+Body de frequência:
+
+```json
+{
+  "alunoId": 1,
+  "turmaId": 1,
+  "materiaId": 1,
+  "dataAula": "2026-03-10",
+  "status": "FALTA"
+}
+```
+
+| Campo | Regra |
+|---|---|
+| `status` | `PRESENTE`, `FALTA` ou `JUSTIFICADA` |
+| `dataAula` | `"YYYY-MM-DD"`, não pode ser futura |
+| `alunoId`, `turmaId`, `materiaId` | inteiros positivos de registros existentes |
+
+No PUT só o `status` muda. Aluno, turma, matéria e data ficam fixos para preservar o histórico.
+
+---
+
+## Vínculo professor-turma (`/professores-turmas`)
+
+Todas as rotas exigem **diretor** logado.
+
+| Método | Rota | Body | Descrição |
+|---|---|---|---|
+| POST | `/professores-turmas` | `{ "professorId", "turmaId" }` | Vincula um professor a uma turma (`201`) |
+| GET | `/professores-turmas` | nenhum | Lista todos os vínculos |
+| GET | `/professores-turmas/turma/:turmaId` | nenhum | Lista os professores de uma turma |
+| GET | `/professores-turmas/professor/:professorId` | nenhum | Lista as turmas de um professor |
+| DELETE | `/professores-turmas/:professorId/:turmaId` | nenhum | Desfaz o vínculo |
+
+Não existe atualização: para trocar um professor de turma, desvincule e vincule de novo. O mesmo par não pode ser cadastrado duas vezes.
 
 ---
 

@@ -37,3 +37,10 @@ export async function DesvincularProfessorTurmaRepositorie(vinculo: ProfessorTur
   );
   return query;
 }
+export async function ProfessorLecionaNaTurmaRepositorie(professorId: number, turmaId: number) {
+  const [query] = await db.execute(
+    "SELECT professor_id FROM professores_turmas WHERE professor_id=? AND turma_id=?",
+    [professorId, turmaId],
+  );
+  return query;
+}

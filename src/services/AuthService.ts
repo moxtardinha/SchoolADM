@@ -22,15 +22,15 @@ export async function LoginDiretorService(cpfdiretor: string, senha: string) {
     senha.length < 5 ||
     senha.length > 128
   ) {
-    throw new Error("CPF ou senha inválidos");
+    return { message: "CPF ou senha inválidos", httpStatus: 401 };
   }
   const diretor = await LogarDiretorRepository(cpfdiretor);
   if (!diretor) {
-    throw new Error("CPF ou senha inválidos");
+    return { message: "CPF ou senha inválidos", httpStatus: 401 };
   }
   const senhaCorreta = await argon2.verify(diretor.senha, senha);
   if (!senhaCorreta) {
-    throw new Error("CPF ou senha inválidos");
+    return { message: "CPF ou senha inválidos", httpStatus: 401 };
   }
   const jwttoken = await gerarToken(diretor.id, "diretor");
   return {
@@ -47,15 +47,15 @@ export async function LoginProfessorService(cpfprofessor: string, senha: string)
     senha.length < 5 ||
     senha.length > 128
   ) {
-    throw new Error("CPF ou senha inválidos");
+    return { message: "CPF ou senha inválidos", httpStatus: 401 };
   }
   const professor = await LogarProfessorRepository(cpfprofessor);
   if (!professor) {
-    throw new Error("CPF ou senha inválidos");
+    return { message: "CPF ou senha inválidos", httpStatus: 401 };
   }
   const senhaCorreta = await argon2.verify(professor.senha, senha);
   if (!senhaCorreta) {
-    throw new Error("CPF ou senha inválidos");
+    return { message: "CPF ou senha inválidos", httpStatus: 401 };
   }
   const jwttoken = await gerarToken(professor.id, "professor");
   return {
@@ -69,11 +69,11 @@ export async function AtivarDiretorService(cpfdiretor: string) {
     cpfdiretor.length !== 11 ||
     !cpf.isValid(cpfdiretor)
   ) {
-    throw new Error("CPF inválido");
+    return { message: "CPF inválido", httpStatus: 400 };
   }
   const resultado = await AtivarDiretorRepository(cpfdiretor);
   if (resultado.affectedRows === 0) {
-    throw new Error("Diretor não encontrado");
+    return { message: "Diretor não encontrado", httpStatus: 404 };
   }
   return { message: "Diretor ativado" };
 }
@@ -84,11 +84,11 @@ export async function AtivarProfessorService(cpfprofessor: string) {
     cpfprofessor.length !== 11 ||
     !cpf.isValid(cpfprofessor)
   ) {
-    throw new Error("CPF inválido");
+    return { message: "CPF inválido", httpStatus: 400 };
   }
   const resultado = await AtivarProfessorRepository(cpfprofessor);
   if (resultado.affectedRows === 0) {
-    throw new Error("Professor não encontrado");
+    return { message: "Professor não encontrado", httpStatus: 404 };
   }
   return { message: "Professor ativado" };
 }
@@ -99,15 +99,15 @@ export async function InativarDiretorService(cpfdiretor: string) {
     cpfdiretor.length !== 11 ||
     !cpf.isValid(cpfdiretor)
   ) {
-    throw new Error("CPF inválido");
+    return { message: "CPF inválido", httpStatus: 400 };
   }
   const alvoAtivo = await LogarDiretorRepository(cpfdiretor);
   if (alvoAtivo && (await ContarDiretoresAtivosRepository()) <= 1) {
-    throw new Error("Não é possível inativar o último diretor ativo");
+    return { message: "Não é possível inativar o último diretor ativo", httpStatus: 409 };
   }
   const resultado = await InativarDiretorRepository(cpfdiretor);
   if (resultado.affectedRows === 0) {
-    throw new Error("Diretor não encontrado");
+    return { message: "Diretor não encontrado", httpStatus: 404 };
   }
   return { message: "Diretor inativado" };
 }
@@ -118,11 +118,11 @@ export async function InativarProfessorService(cpfprofessor: string) {
     cpfprofessor.length !== 11 ||
     !cpf.isValid(cpfprofessor)
   ) {
-    throw new Error("CPF inválido");
+    return { message: "CPF inválido", httpStatus: 400 };
   }
   const resultado = await InativarProfessorRepository(cpfprofessor);
   if (resultado.affectedRows === 0) {
-    throw new Error("Professor não encontrado");
+    return { message: "Professor não encontrado", httpStatus: 404 };
   }
   return { message: "Professor inativado" };
 }

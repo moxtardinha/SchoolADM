@@ -7,8 +7,13 @@ import {
   MostrarFrequenciaPeloID,
   MostrarFrequenciasPeloAlunoID,
 } from "../repositories/FrequenciaRepository.js";
+import { MostrarAlunoPeloID } from "../repositories/AlunoRepository.js";
+import { ProfessorLecionaNaTurmaRepositorie } from "../repositories/ProfessorTurmaRepository.js";
 
-export async function CriarFrequenciaService(frequencia: CriarFrequencia) {
+export async function CriarFrequenciaService(
+  frequencia: CriarFrequencia,
+  usuario: { id: number; cargo: string },
+) {
   if (
     typeof frequencia.alunoId !== "number" ||
     typeof frequencia.turmaId !== "number" ||
@@ -16,7 +21,7 @@ export async function CriarFrequenciaService(frequencia: CriarFrequencia) {
     !(frequencia.dataAula instanceof Date) ||
     typeof frequencia.status !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (
     !frequencia.alunoId ||
@@ -25,7 +30,7 @@ export async function CriarFrequenciaService(frequencia: CriarFrequencia) {
     !frequencia.dataAula ||
     !frequencia.status
   ) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     !Number.isInteger(frequencia.alunoId) ||
@@ -35,16 +40,32 @@ export async function CriarFrequenciaService(frequencia: CriarFrequencia) {
     frequencia.turmaId <= 0 ||
     frequencia.materiaId <= 0
   ) {
-    throw new Error("IDs em formato inválido");
+    return { message: "IDs em formato inválido", httpStatus: 400 };
   }
   if (
     isNaN(frequencia.dataAula.getTime()) ||
     frequencia.dataAula.getTime() > Date.now()
   ) {
-    throw new Error("Data da aula inválida");
+    return { message: "Data da aula inválida", httpStatus: 400 };
   }
   if (!["PRESENTE", "FALTA", "JUSTIFICADA"].includes(frequencia.status)) {
-    throw new Error("Status de frequência inválido");
+    return { message: "Status de frequência inválido", httpStatus: 400 };
+  }
+  const aluno = (await MostrarAlunoPeloID(frequencia.alunoId)) as any[];
+  if (aluno.length === 0) {
+    return { message: "Aluno não encontrado", httpStatus: 404 };
+  }
+  if (aluno[0].id_turma !== frequencia.turmaId) {
+    return { message: "Aluno não pertence a esta turma", httpStatus: 400 };
+  }
+  if (usuario.cargo === "professor") {
+    const vinculo = (await ProfessorLecionaNaTurmaRepositorie(
+      usuario.id,
+      frequencia.turmaId,
+    )) as any[];
+    if (vinculo.length === 0) {
+      return { message: "Professor não leciona nesta turma", httpStatus: 403 };
+    }
   }
   return await CriarFrequenciaRepositorie(frequencia);
 }
@@ -55,40 +76,56 @@ export async function VerTodasFrequencias() {
 
 export async function VerFrequenciaPeloID(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarFrequenciaPeloID(id);
 }
 
 export async function VerFrequenciasPeloAluno(alunoId: number) {
   if (!Number.isInteger(alunoId) || alunoId <= 0) {
-    throw new Error("Tipo do ID inválido!");
+    return { message: "Tipo do ID inválido!", httpStatus: 400 };
   }
   return await MostrarFrequenciasPeloAlunoID(alunoId);
 }
 
-export async function AtualizarFrequencia(frequencia: Frequencia) {
+export async function AtualizarFrequencia(
+  frequencia: Frequencia,
+  usuario: { id: number; cargo: string },
+) {
   if (!frequencia.id || !frequencia.status) {
-    throw new Error("Preencha todos os campos para poder inserir no Banco!");
+    return { message: "Preencha todos os campos para poder inserir no Banco!", httpStatus: 400 };
   }
   if (
     typeof frequencia.id !== "number" ||
     typeof frequencia.status !== "string"
   ) {
-    throw new Error("Tipos de dados inválidos");
+    return { message: "Tipos de dados inválidos", httpStatus: 400 };
   }
   if (!Number.isInteger(frequencia.id) || frequencia.id <= 0) {
-    throw new Error("ID em formato inválido");
+    return { message: "ID em formato inválido", httpStatus: 400 };
   }
   if (!["PRESENTE", "FALTA", "JUSTIFICADA"].includes(frequencia.status)) {
-    throw new Error("Status de frequência inválido");
+    return { message: "Status de frequência inválido", httpStatus: 400 };
+  }
+  const existente = (await MostrarFrequenciaPeloID(frequencia.id)) as any[];
+  if (existente.length === 0) {
+    return { message: "Frequência não encontrada", httpStatus: 404 };
+  }
+  if (usuario.cargo === "professor") {
+    const vinculo = (await ProfessorLecionaNaTurmaRepositorie(
+      usuario.id,
+      existente[0].turma_id,
+    )) as any[];
+    if (vinculo.length === 0) {
+      return { message: "Professor não leciona nesta turma", httpStatus: 403 };
+    }
   }
   return await AtualizarFrequenciaPeloID(frequencia);
 }
 
 export async function DeletarFrequencia(id: number) {
   if (!Number.isInteger(id) || id <= 0) {
-    throw new Error("Tipo do ID inválido");
+    return { message: "Tipo do ID inválido", httpStatus: 400 };
   }
   return await DeletarFrequenciaPeloID(id);
 }
